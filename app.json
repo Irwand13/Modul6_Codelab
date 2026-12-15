@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "CodelabMobile_6",
+    "slug": "codelabmobile-6",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "codelabmobile6",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router", "expo-notifications"],
+    "experiments": { "typedRoutes": true }
+  }
+}
