@@ -11,7 +11,6 @@ import { completeMissionAndCancelAlert, startMissionWithReminder } from '../lib/
 if (Platform.OS !== 'web') {
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
-      shouldShowAlert: true,
       shouldPlaySound: true,
       shouldSetBadge: false,
       shouldShowBanner: true,
@@ -73,6 +72,22 @@ export default function LocalNotificationScreen() {
     Alert.alert('Canceled', 'Scheduled extraction alert has been aborted.');
   };
 
+  // CODELAB 3 TEST: notification carries a screen payload, tap routes there
+  const triggerRoutingNotification = async (screen: '/local' | '/push') => {
+    if (Platform.OS === 'web') {
+      Alert.alert('Web Mode', 'Local notifications require physical mobile device.');
+      return;
+    }
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: 'Codelab 3 Routing Test',
+        body: `Tap me, I should open ${screen}`,
+        data: { screen },
+      },
+      trigger: null,
+    });
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar style="light" />
@@ -115,6 +130,22 @@ export default function LocalNotificationScreen() {
             activeOpacity={0.85}
           >
             <Text style={styles.dangerBtnText}>Codelab 2: Complete Mission</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.secondaryBtn}
+            onPress={() => void triggerRoutingNotification('/local')}
+            activeOpacity={0.85}
+          >
+            <Text style={styles.secondaryBtnText}>Codelab 3: Route to Local</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.secondaryBtn}
+            onPress={() => void triggerRoutingNotification('/push')}
+            activeOpacity={0.85}
+          >
+            <Text style={styles.secondaryBtnText}>Codelab 3: Route to Push</Text>
           </TouchableOpacity>
         </View>
       </View>
