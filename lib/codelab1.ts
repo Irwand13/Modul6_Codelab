@@ -3,7 +3,7 @@ import * as Notifications from 'expo-notifications';
 
 // CODELAB 1: REPEATING DAILY ALARM TRIGGER
 export async function scheduleDailyLunchReminder() {
-  await Notifications.scheduleNotificationAsync({
+  const id = await Notifications.scheduleNotificationAsync({
     content: {
       title: 'Tactical HQ Ration Alert',
       body: 'Operative lunch break starts now. Order field supplies before nodes close.',
@@ -16,4 +16,6 @@ export async function scheduleDailyLunchReminder() {
       minute: 0,
     },
   });
+  console.log('Daily lunch reminder scheduled with ID:', id);
+  return id;
 }
